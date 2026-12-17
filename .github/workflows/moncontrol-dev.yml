@@ -1,0 +1,36 @@
+name: Sync MonControl Dev cask
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moncontrol-dev-cask
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh cask from the public dev release
+        run: bash scripts/update-moncontrol-dev.sh
+      - name: Validate and publish changes
+        run: |
+          ruby -c Casks/moncontrol@dev.rb
+          git diff --check
+          if git diff --quiet -- Casks/moncontrol@dev.rb; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Casks/moncontrol@dev.rb
+          git commit -m 'Update moncontrol@dev'
+          git push
