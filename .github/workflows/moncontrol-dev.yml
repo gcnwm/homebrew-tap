@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [sync-moncontrol-dev]
-  schedule:
-    - cron: '23 * * * *'
 
 permissions:
   contents: write
