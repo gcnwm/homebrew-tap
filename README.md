@@ -7,7 +7,7 @@ brew tap gcnwm/tap "$HOME/Dev/repos/homebrew-tap"
 brew install --cask gcnwm/tap/moncontrol@dev
 ```
 
-If Homebrew prompts you to trust the third-party cask, review it first and follow Homebrew's prompt.
+If Homebrew refuses the untrusted cask, review `Casks/moncontrol@dev.rb` and run `brew trust --cask gcnwm/tap/moncontrol@dev`, then retry. This trusts only the named cask.
 
 ```sh
 brew update
