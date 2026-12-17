@@ -8,6 +8,7 @@ cask "moncontrol@dev" do
   homepage "https://github.com/gcnwm/moncontrol"
 
   depends_on arch: :arm64
+  depends_on macos: :sonoma
 
   app "MonControl.app"
 end

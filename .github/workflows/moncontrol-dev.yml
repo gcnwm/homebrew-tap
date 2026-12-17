@@ -2,6 +2,8 @@ name: Sync MonControl Dev cask
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [sync-moncontrol-dev]
   schedule:
     - cron: '23 * * * *'
 
@@ -19,7 +21,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - name: Refresh cask from the public dev release
         run: bash scripts/update-moncontrol-dev.sh
       - name: Validate and publish changes
