@@ -1,6 +1,6 @@
 cask "moncontrol@dev" do
-  version "0.1.0-dev.185"
-  sha256 "1cbbc1c145f2e1adc4ec8095ee4590cb4cc19a4db46cf70afb83ae45a37329ac"
+  version "0.1.0-dev.200"
+  sha256 "a1f365a2bc5e3e9a41455b1399aa2bf31409a45f2ac346bd54e8fe19002c8e8d"
 
   url "https://github.com/gcnwm/moncontrol/releases/download/dev/MonControl-#{version}-#{version.to_s.split(".").last}-macos-arm64.dmg"
   name "MonControl Dev"
