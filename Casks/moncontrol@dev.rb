@@ -7,6 +7,7 @@ cask "moncontrol@dev" do
   desc "Development build of the MSI monitor control app"
   homepage "https://github.com/gcnwm/moncontrol"
 
+  conflicts_with cask: "moncontrol"
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
